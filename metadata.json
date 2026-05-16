@@ -1,0 +1,8 @@
+{
+  "name": "Rakta-Vahini: Blood Donor Network",
+  "description": "A life-saving blood donor network specializing in filtered searches, eligibility tracking, and emergency coordination.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "Donor": {
+      "title": "Donor Profile",
+      "description": "Details of a registered blood donor",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "lastDonationDate": { "type": "string", "format": "date-time" },
+        "isAvailable": { "type": "boolean" },
+        "mobileNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "initials": { "type": "string" },
+        "avatarColor": { "type": "string" }
+      },
+      "required": ["name", "bloodGroup", "isAvailable", "mobileNumber"]
+    },
+    "EmergencyRequest": {
+      "title": "Emergency Request",
+      "description": "Information about an urgent need for blood",
+      "type": "object",
+      "properties": {
+        "patientName": { "type": "string" },
+        "hospitalName": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "urgency": { "type": "string", "enum": ["CRITICAL", "URGENT", "ROUTINE"] },
+        "unitsRequired": { "type": "number" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "hospitalAddress": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "requesterId": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "FULFILLED", "CLOSED"] }
+      },
+      "required": ["patientName", "hospitalName", "bloodGroup", "urgency", "unitsRequired", "status"]
+    },
+    "Donation": {
+      "title": "Donation Record",
+      "description": "A record of a blood donation by a donor",
+      "type": "object",
+      "properties": {
+        "donorId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "hospital": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notifications for users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isRead": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/donors/{donorId}": {
+      "schema": "Donor",
+      "description": "Collection of donor profiles"
+    },
+    "/emergency_requests/{requestId}": {
+      "schema": "EmergencyRequest",
+      "description": "Collection of emergency blood requests"
+    },
+    "/donors/{donorId}/donations/{donationId}": {
+      "schema": "Donation",
+      "description": "History of donations for a specific donor"
+    },
+    "/notifications/{notifId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    }
+  }
+}
